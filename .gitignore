@@ -1,0 +1,15 @@
+# Python
+.venv/
+__pycache__/
+.pytest_cache/
+
+# macOS
+.DS_Store
+
+# Rehearsals and short test runs, never used as results
+results/pilot/
+results/quick/
+
+# Per-run database: its content is exported to messages.csv.gz
+*.db
+results/*.log

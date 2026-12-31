@@ -1,0 +1,45 @@
+# Every value of the experiments. Nothing is hard-coded in the programs.
+
+run:
+  warmup_s: 10     # sent and processed, but not measured
+  duration_s: 60   # the measured window
+  drain_s: 15      # longest wait for messages that are still on their way
+
+results_folder: results/raw
+pilot_folder: results/pilot   # a rehearsal, kept apart from the results
+
+seeds: [101, 102, 103, 104, 105, 106, 107, 108, 109, 110]   # one per repetition
+architectures: [cloud, edge, hybrid]
+
+event_rule:        # event = temperature above the limit OR humidity above the limit
+  temperature_above: 35
+  humidity_above: 80
+
+hybrid_filter:     # a normal reading is forwarded only after a change of at least:
+  temperature_change: 0.5
+  humidity_change: 2.0
+
+workload:
+  devices: 100       # smaller scenarios use the first 10 or 50 devices
+  hotspot_every: 10  # every 10th device starts close to the event limits
+  # max_step = largest change from one second to the next
+  temperature: {min: 18, max: 40, max_step: 0.3, normal_start: [22, 28], hotspot_start: [33, 37]}
+  humidity: {min: 30, max: 90, max_step: 1.0, normal_start: [45, 65], hotspot_start: [75, 85]}
+  light: {min: 0, max: 1000, max_step: 20, normal_start: [200, 800], hotspot_start: [200, 800]}
+
+# delay_ms is one-way. loss is a probability (0.05 = 5%). 1 Mbps = 1 000 000 bits per second.
+# outage_s counts from the start of the measured window.
+scenarios:
+  S1: {name: Baseline small scale, devices: 10, delay_ms: 20, loss: 0, bandwidth_bps: 1000000}
+  S2: {name: Medium scale, devices: 50, delay_ms: 20, loss: 0, bandwidth_bps: 1000000}
+  S3: {name: Large scale, devices: 100, delay_ms: 20, loss: 0, bandwidth_bps: 1000000}
+  S4: {name: High latency, devices: 100, delay_ms: 200, loss: 0, bandwidth_bps: 1000000}
+  S5: {name: Message loss, devices: 100, delay_ms: 20, loss: 0.05, bandwidth_bps: 1000000}
+  S6: {name: Limited bandwidth, devices: 100, delay_ms: 20, loss: 0, bandwidth_bps: 64000}
+  S7: {name: Temporary disconnection, devices: 100, delay_ms: 20, loss: 0, bandwidth_bps: 1000000, outage_s: [20, 50]}
+
+# python src/run.py --quick: a 15-second version to try things out. Never used as results.
+quick:
+  run: {warmup_s: 2, duration_s: 10, drain_s: 5}
+  outage_s: [3, 6]
+  results_folder: results/quick
