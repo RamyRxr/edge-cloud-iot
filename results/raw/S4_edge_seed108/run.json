@@ -1,0 +1,23 @@
+{
+  "scenario": "S4",
+  "architecture": "edge",
+  "seed": 108,
+  "devices": 100,
+  "delay_ms": 200,
+  "loss": 0,
+  "bandwidth_bps": 1000000,
+  "outage_s": null,
+  "warmup_s": 10,
+  "duration_s": 60,
+  "drain_s": 15,
+  "port": 1883,
+  "start_at": 1798644684.4303591,
+  "event_rule": {
+    "temperature_above": 35,
+    "humidity_above": 80
+  },
+  "hybrid_filter": {
+    "temperature_change": 0.5,
+    "humidity_change": 2.0
+  }
+}

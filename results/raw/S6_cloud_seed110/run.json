@@ -1,0 +1,23 @@
+{
+  "scenario": "S6",
+  "architecture": "cloud",
+  "seed": 110,
+  "devices": 100,
+  "delay_ms": 20,
+  "loss": 0,
+  "bandwidth_bps": 64000,
+  "outage_s": null,
+  "warmup_s": 10,
+  "duration_s": 60,
+  "drain_s": 15,
+  "port": 1883,
+  "start_at": 1798636961.527889,
+  "event_rule": {
+    "temperature_above": 35,
+    "humidity_above": 80
+  },
+  "hybrid_filter": {
+    "temperature_change": 0.5,
+    "humidity_change": 2.0
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "scenario": "S7",
+  "architecture": "edge",
+  "seed": 106,
+  "devices": 100,
+  "delay_ms": 20,
+  "loss": 0,
+  "bandwidth_bps": 1000000,
+  "outage_s": [
+    20,
+    50
+  ],
+  "warmup_s": 10,
+  "duration_s": 60,
+  "drain_s": 15,
+  "port": 1883,
+  "start_at": 1798642359.3771572,
+  "event_rule": {
+    "temperature_above": 35,
+    "humidity_above": 80
+  },
+  "hybrid_filter": {
+    "temperature_change": 0.5,
+    "humidity_change": 2.0
+  }
+}
